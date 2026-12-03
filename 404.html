@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Praxis-Einkauf</title>
+<script src="/ziel.js"></script>
+<script>
+  // QR-Code-Link wie /pb-7 → lokaler Server /pb-7 (dort weiter zu /s/PB-7)
+  var m = location.pathname.match(/^\/([a-z]{1,6}-\d{1,7})\/?$/i);
+  var ziel = window.ZIEL ? window.ZIEL.replace(/\/+$/, '') : '';
+  if (m && ziel) location.replace(ziel + '/' + m[1].toLowerCase());
+</script>
+<style>
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f4f5f7;color:#1f2328;line-height:1.5}
+  main{max-width:520px;margin:0 auto;padding:28px 18px}
+  .card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  h1{font-size:1.35rem;margin:.2em 0 .5em}
+  .btn{display:block;text-align:center;padding:14px;border-radius:10px;font-weight:600;text-decoration:none;margin-top:12px}
+  .primary{background:#1f6feb;color:#fff}.secondary{background:#eef1f4;color:#1f2328}
+  .small{font-size:.9rem;color:#656d76}
+</style>
+</head>
+<body>
+<main>
+  <div class="card" id="weiter" hidden>
+    <h1>🛒 Weiterleitung zur Einkaufsliste …</h1>
+    <p class="small">Funktioniert nur im <b>Praxis-WLAN</b>. Wenn sich nichts tut, bitte prüfen, ob das Handy mit dem Praxis-WLAN verbunden ist.</p>
+    <a class="btn primary" id="link" href="#">Weiter</a>
+    <a class="btn secondary" id="notion" href="#" hidden>📋 Einkaufsliste in Notion (unterwegs)</a>
+  </div>
+  <div class="card" id="fehlt" hidden>
+    <h1>Seite nicht gefunden</h1>
+    <p class="small">Dieser Link gehört zu keinem Einkaufs-Etikett.</p>
+  </div>
+</main>
+<script>
+  if (m && ziel) {
+    document.getElementById('weiter').hidden = false;
+    document.getElementById('link').href = ziel + '/' + m[1].toLowerCase();
+    if (window.NOTION_LISTE) {
+      var n = document.getElementById('notion');
+      n.href = window.NOTION_LISTE; n.hidden = false;
+    }
+  } else {
+    document.getElementById('fehlt').hidden = false;
+  }
+</script>
+</body>
+</html>
